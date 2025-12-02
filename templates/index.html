@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Global Link Downloader</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Global Link Downloader</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="messages">
+        {% for category, msg in messages %}
+          <li class="{{ category }}">{{ msg }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="/">
+      <label for="url">Video URL (YouTube, Instagram, etc.)</label>
+      <input id="url" name="url" type="text" placeholder="https://..." required>
+
+      <div class="row">
+        <label><input type="checkbox" name="audio_only"> Audio only (MP3)</label>
+      </div>
+
+      <button type="submit">Download</button>
+    </form>
+
+    <footer>
+      <small>Only download content you own or are allowed to download.</small>
+    </footer>
+  </div>
+</body>
+</html>
